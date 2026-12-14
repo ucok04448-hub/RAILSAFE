@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RAILSAFE | Transmission Activity</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 19h18M5 19l5-11 4 6 3-4 2 9" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">RAILSAFE</div>
+          <p class="brand-subtitle">Transmission Activity • Cicalengka – Cirahayu Corridor (DAOP 2)</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <div id="connBadge" class="conn-badge offline">
+          <span class="dot"></span>
+          <span id="connText">Local Mode</span>
+        </div>
+        <div class="clock-box" id="liveClock">--:-- WIB</div>
+        <button id="btnExportCsv" class="btn btn-primary" type="button">Export Report</button>
+        <button id="btnSound" class="btn" type="button">Alarm: <span id="soundState">ON</span></button>
+      </div>
+    </header>
+
+    <nav class="nav-bar" aria-label="Main navigation">
+      <a href="index.html" class="nav-link">Overview</a>
+      <a href="channel-detail.html" class="nav-link">Channel Detail</a>
+      <a href="transmission.html" class="nav-link active">Transmission Activity</a>
+      <a href="simulator.html" class="nav-link">Sensor Simulator</a>
+      <a href="riwayat.html" class="nav-link">Alert History <span id="historyCountPill" class="count-pill">0</span></a>
+    </nav>
+
+    <section id="alertBanner" class="alert-banner status-normal">
+      <div class="alert-banner-left">
+        <div class="status-orb"></div>
+        <div>
+          <div class="alert-kicker">SYSTEM STATUS</div>
+          <div class="alert-headline">
+            <span id="globalStatusBadge" class="status-pill status-normal">NORMAL</span>
+            <span id="globalStatusDesc">Cicalengka – Cirahayu corridor (DAOP 2) is safe &amp; stable.</span>
+          </div>
+        </div>
+      </div>
+      <div class="alert-banner-right">
+        <button id="btnAck" class="btn btn-ack hidden" type="button">✓ Acknowledge Alert</button>
+      </div>
+    </section>
+
+    <!-- TRANSMISSION SUMMARY -->
+    <section class="grid-3">
+      <div class="metric-tile card">
+        <span class="metric-label">Total Transmissions Sent</span>
+        <strong class="metric-value" id="txSentTotal">0</strong>
+        <span class="metric-sub">Slope tilt telemetry packets</span>
+      </div>
+      <div class="metric-tile card">
+        <span class="metric-label">Transmissions Saved (Standby)</span>
+        <strong class="metric-value" id="txSavedTotal">0</strong>
+        <span class="metric-sub">Radio transmitter stays off (battery saving)</span>
+      </div>
+      <div class="metric-tile card">
+        <span class="metric-label">Power Saving Efficiency</span>
+        <strong class="metric-value" id="txEfficiency">0%</strong>
+        <span class="metric-sub" id="txPeriodInfo">Active period: Every 10 seconds</span>
+      </div>
+    </section>
+
+    <!-- PER-CHANNEL TRANSMISSION -->
+    <section class="card">
+      <div class="card-header">
+        <div>
+          <h2>Transmission Activity per Channel</h2>
+          <p class="muted">Packets sent vs power saved across all 5 landslide-prone channels</p>
+        </div>
+      </div>
+      <div id="txChannelGrid" class="channel-grid"></div>
+    </section>
+
+    <!-- TRANSMISSION LOG -->
+    <section class="card">
+      <div class="card-header">
+        <div>
+          <h2>Transmission Activity Log</h2>
+          <p class="muted">Recorded data packets transmitted to the server with trigger reasons</p>
+        </div>
+        <div style="min-width: 220px;">
+          <select id="txChannelFilter" class="select-input" aria-label="Filter transmission channel">
+            <option value="ALL">All Channels</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Time</th>
+              <th>Channel</th>
+              <th>Landslide-Prone Zone</th>
+              <th>Slope Tilt (Δ°)</th>
+              <th>Device Battery</th>
+              <th>Status</th>
+              <th>Tx Reason</th>
+            </tr>
+          </thead>
+          <tbody id="txLogBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script src="shared.js"></script>
+  <script src="transmission.js"></script>
+</body>
+</html>

@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RAILSAFE | Cicalengka - Cirahayu Overview</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- HEADER -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 19h18M5 19l5-11 4 6 3-4 2 9" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">RAILSAFE</div>
+          <p class="brand-subtitle">Slope Tilt Monitoring • Cicalengka – Cirahayu Corridor (DAOP 2)</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <div id="connBadge" class="conn-badge offline">
+          <span class="dot"></span>
+          <span id="connText">Local Mode</span>
+        </div>
+        <div class="clock-box" id="liveClock">--:-- WIB</div>
+        <button id="btnExportCsv" class="btn btn-primary" type="button">Export Report</button>
+        <button id="btnSound" class="btn" type="button">Alarm: <span id="soundState">ON</span></button>
+      </div>
+    </header>
+
+    <!-- NAVIGATION -->
+    <nav class="nav-bar" aria-label="Main navigation">
+      <a href="index.html" class="nav-link active">Overview</a>
+      <a href="channel-detail.html" class="nav-link">Channel Detail</a>
+      <a href="transmission.html" class="nav-link">Transmission Activity</a>
+      <a href="simulator.html" class="nav-link">Sensor Simulator</a>
+      <a href="riwayat.html" class="nav-link">Alert History <span id="historyCountPill" class="count-pill">0</span></a>
+    </nav>
+
+    <!-- SYSTEM STATUS -->
+    <section id="alertBanner" class="alert-banner status-normal">
+      <div class="alert-banner-left">
+        <div class="status-orb"></div>
+        <div>
+          <div class="alert-kicker">SYSTEM STATUS</div>
+          <div class="alert-headline">
+            <span id="globalStatusBadge" class="status-pill status-normal">NORMAL</span>
+            <span id="globalStatusDesc">Cicalengka – Cirahayu corridor (DAOP 2) is safe &amp; stable.</span>
+          </div>
+        </div>
+      </div>
+      <div class="alert-banner-right">
+        <div class="threshold-legend">
+          <span class="leg normal">● Normal (&lt; 2.0°)</span>
+          <span class="leg waspada">● Warning (2.0° – 4.9°)</span>
+          <span class="leg bahaya">● Danger (≥ 5.0°)</span>
+        </div>
+        <button id="btnAck" class="btn btn-ack hidden" type="button">✓ Acknowledge Alert</button>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE MAP: CICALENGKA - CIRAHAYU (DAOP 2) -->
+    <section class="card">
+      <div class="card-header">
+        <div>
+          <h2>Interactive Railway Map: Cicalengka – Cirahayu (DAOP 2)</h2>
+          <p class="muted" id="gapekaLiveInfo">Real-Time GAPEKA 2026 Simulation • Click any device marker for channel details</p>
+        </div>
+      </div>
+
+      <div class="map-shell">
+        <div class="map-toolbar">
+          <button type="button" id="btnZoomOut" class="map-zoom-btn" title="Zoom Out">−</button>
+          <span id="zoomLabel" class="map-zoom-label">100%</span>
+          <button type="button" id="btnZoomIn" class="map-zoom-btn" title="Zoom In">+</button>
+          <button type="button" id="btnZoomReset" class="btn" style="padding:4px 9px;font-size:0.74rem;">Reset</button>
+        </div>
+
+        <div id="mapViewport" class="map-viewport">
+          <div id="mapStage" class="map-stage">
+            <svg id="daop2MapSvg" viewBox="0 0 1200 440" class="map-svg" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="valleyBg" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#E5F0D5"/>
+                  <stop offset="45%" stop-color="#C6DFAA"/>
+                  <stop offset="100%" stop-color="#A1C880"/>
+                </linearGradient>
+                <linearGradient id="hillHigh" x1="0" y1="0" x2="0.4" y2="1">
+                  <stop offset="0%" stop-color="#6FA250" stop-opacity="0.42"/>
+                  <stop offset="100%" stop-color="#87BA65" stop-opacity="0.12"/>
+                </linearGradient>
+                <linearGradient id="hillMid" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#81B460" stop-opacity="0.32"/>
+                  <stop offset="100%" stop-color="#B0D58D" stop-opacity="0.08"/>
+                </linearGradient>
+              </defs>
+
+              <!-- Valley Topography -->
+              <rect width="1200" height="440" fill="url(#valleyBg)"/>
+
+              <!-- Mountain & Ridge Hillshade -->
+              <path d="M0,145 Q130,68 270,115 T540,72 T830,112 T1200,82 L1200,0 L0,0 Z" fill="url(#hillHigh)"/>
+              <path d="M0,440 L0,295 Q180,238 355,295 T725,265 T1045,310 L1200,285 L1200,440 Z" fill="url(#hillHigh)"/>
+              <path d="M120,65 C220,35 320,85 430,52 C560,18 690,72 820,42 C960,15 1080,68 1200,38 L1200,140 C1060,175 910,120 770,150 C620,182 470,125 320,155 C210,178 110,130 0,165 L0,90 Z" fill="url(#hillMid)"/>
+
+              <!-- Elevation Contour Lines (650m - 1100m) -->
+              <g fill="none" stroke="#4D7E36" stroke-linecap="round">
+                <path d="M0,115 Q110,82 220,118 T450,95 T700,112 T960,88 T1200,108" stroke-width="1.1" stroke-opacity="0.36"/>
+                <path d="M0,90 Q125,52 245,92 T490,68 T745,86 T1010,58 T1200,82" stroke-width="1.0" stroke-opacity="0.32"/>
+                <path d="M25,62 Q155,26 280,64 T540,40 T805,58 T1060,32 T1200,54" stroke-width="0.9" stroke-opacity="0.28"/>
+
+                <path d="M195,78 C235,55 295,62 325,86 C355,110 315,136 260,134 C205,132 165,102 195,78 Z" stroke-width="1.1" stroke-opacity="0.34"/>
+                <path d="M225,88 C250,74 285,78 302,94 C318,110 292,122 258,120 C225,118 205,102 225,88 Z" stroke-width="0.9" stroke-opacity="0.28"/>
+
+                <path d="M770,112 C825,88 905,95 935,124 C962,150 905,172 842,168 C780,164 732,135 770,112 Z" stroke-width="1.1" stroke-opacity="0.34"/>
+                <path d="M805,124 C842,110 888,115 906,132 C922,148 886,158 846,155 C808,152 778,138 805,124 Z" stroke-width="0.9" stroke-opacity="0.28"/>
+
+                <path d="M0,318 Q170,275 340,320 T710,305 T1035,335 T1200,315" stroke-width="1.1" stroke-opacity="0.36"/>
+                <path d="M0,348 Q195,305 385,352 T765,336 T1085,365 T1200,345" stroke-width="1.0" stroke-opacity="0.32"/>
+                <path d="M0,382 Q230,345 435,388 T825,374 T1125,398 T1200,382" stroke-width="0.9" stroke-opacity="0.26"/>
+
+                <path d="M445,338 C510,316 595,322 628,350 C658,376 598,402 528,396 C458,390 402,360 445,338 Z" stroke-width="1.0" stroke-opacity="0.30"/>
+                <path d="M875,356 C930,338 995,346 1018,368 C1038,388 990,406 936,402 C882,398 836,374 875,356 Z" stroke-width="1.0" stroke-opacity="0.30"/>
+              </g>
+
+              <!-- Valley River -->
+              <path d="M62,215 Q165,248 265,268 T495,296 T760,322 T1020,388" fill="none" stroke="#7CC4D8" stroke-width="2.2" stroke-opacity="0.55" stroke-linecap="round"/>
+
+              <!-- Regency Borders -->
+              <path d="M370,15 Q350,120 330,210 T250,425" fill="none" stroke="#2D4A3E" stroke-width="1.6" stroke-dasharray="5 5" opacity="0.65"/>
+              <path d="M975,260 Q1030,220 1100,215 T1195,205" fill="none" stroke="#2D4A3E" stroke-width="1.6" stroke-dasharray="5 5" opacity="0.65"/>
+              <path d="M845,355 Q820,395 810,435" fill="none" stroke="#2D4A3E" stroke-width="1.6" stroke-dasharray="5 5" opacity="0.65"/>
+
+              <!-- Regency & Elevation Labels -->
+              <text x="115" y="245" fill="#1F3A2E" font-size="15" font-style="italic" font-weight="700" opacity="0.8">Bandung Regency</text>
+              <text x="535" y="340" fill="#1F3A2E" font-size="15" font-style="italic" font-weight="700" opacity="0.8">Garut Regency</text>
+              <text x="1020" y="265" fill="#1F3A2E" font-size="15" font-style="italic" font-weight="700" opacity="0.8">Tasikmalaya Regency</text>
+              <text x="260" y="106" fill="#3B6928" font-size="9" font-weight="700" opacity="0.75">▲ ~848 m asl (Nagreg)</text>
+              <text x="845" y="138" fill="#3B6928" font-size="9" font-weight="700" opacity="0.75">▲ ~780 m asl</text>
+
+              <!-- Map Header Banner -->
+              <g transform="translate(0,0)">
+                <path d="M0,0 L435,0 L410,58 L0,58 Z" fill="#0B3B3C"/>
+                <path d="M410,58 L435,0 L446,0 L421,58 Z" fill="#84B83A"/>
+                <rect x="18" y="12" width="32" height="34" rx="6" fill="none" stroke="#E2F4EE" stroke-width="2"/>
+                <circle cx="28" cy="36" r="2.2" fill="#E2F4EE"/>
+                <circle cx="40" cy="36" r="2.2" fill="#E2F4EE"/>
+                <rect x="23" y="17" width="22" height="11" rx="2" fill="#E2F4EE" opacity="0.85"/>
+                <line x1="62" y1="11" x2="62" y2="47" stroke="#629495" stroke-width="1.5"/>
+                <text x="76" y="28" fill="#FFFFFF" font-size="17" font-weight="800">Cicalengka – Cirahayu Line Map</text>
+                <text x="76" y="47" fill="#CBE5DD" font-size="13" font-weight="600">DAOP 2 Bandung</text>
+              </g>
+
+              <!-- Track Sleepers -->
+              <path
+                d="M 105,155 C 165,172 195,195 235,212 C 275,228 295,240 330,248 C 375,258 405,244 455,248 C 505,252 525,268 570,270 C 615,272 645,264 690,276 C 735,286 765,278 810,295 C 855,314 875,326 915,322 C 955,318 970,350 1005,356 C 1050,362 1105,372 1150,382"
+                fill="none" stroke="#334155" stroke-width="9" stroke-dasharray="2 6" stroke-opacity="0.45"/>
+
+              <!-- Main Railway Track (Navy) -->
+              <path id="mainRailPath"
+                d="M 105,155 C 165,172 195,195 235,212 C 275,228 295,240 330,248 C 375,258 405,244 455,248 C 505,252 525,268 570,270 C 615,272 645,264 690,276 C 735,286 765,278 810,295 C 855,314 875,326 915,322 C 955,318 970,350 1005,356 C 1050,362 1105,372 1150,382"
+                fill="none" stroke="#0B2E4E" stroke-width="5" stroke-linecap="round"/>
+
+              <!-- 5 Landslide-Prone Sections (Red) -->
+              <path d="M 105,155 C 165,172 195,195 235,212" fill="none" stroke="#DC2626" stroke-width="5.8" stroke-linecap="round"/>
+              <path d="M 235,212 C 275,228 295,240 330,248" fill="none" stroke="#DC2626" stroke-width="5.8" stroke-linecap="round"/>
+              <path d="M 330,248 C 375,258 405,244 455,248" fill="none" stroke="#DC2626" stroke-width="5.8" stroke-linecap="round"/>
+              <path d="M 810,295 C 855,314 875,326 915,322" fill="none" stroke="#DC2626" stroke-width="5.8" stroke-linecap="round"/>
+              <path d="M 1005,356 C 1050,362 1105,372 1150,382" fill="none" stroke="#DC2626" stroke-width="5.8" stroke-linecap="round"/>
+
+              <!-- Stations Layer (11 Stations) -->
+              <g id="mapStationsLayer"></g>
+
+              <!-- 5 Device Module Spots Layer -->
+              <g id="mapDevicesLayer"></g>
+
+              <!-- Real-Time GAPEKA 2026 Trains Layer -->
+              <g id="mapTrainsLayer"></g>
+
+              <!-- Map Legend (Bottom Left) -->
+              <g transform="translate(18, 272)">
+                <rect width="235" height="154" rx="10" fill="#FFFFFF" fill-opacity="0.94" stroke="#0B3B3C" stroke-width="1.5"/>
+                <path d="M0,10 Q0,0 10,0 L225,0 Q235,0 235,10 L235,28 L0,28 Z" fill="#0B3B3C"/>
+                <text x="12" y="19" fill="#FFFFFF" font-size="13" font-weight="800">Legend</text>
+
+                <circle cx="22" cy="45" r="6" fill="#FFFFFF" stroke="#0B2E4E" stroke-width="2.5"/>
+                <text x="38" y="49" fill="#1E293B" font-size="11.5" font-weight="600">Stations (11 DAOP 2 Stations)</text>
+
+                <line x1="14" y1="67" x2="31" y2="67" stroke="#0B2E4E" stroke-width="4" stroke-linecap="round"/>
+                <text x="38" y="71" fill="#1E293B" font-size="11.5" font-weight="600">Cicalengka – Cirahayu Track</text>
+
+                <line x1="14" y1="88" x2="31" y2="88" stroke="#DC2626" stroke-width="4" stroke-linecap="round"/>
+                <text x="38" y="92" fill="#1E293B" font-size="11.5" font-weight="600">Landslide-Prone Section</text>
+
+                <rect x="16" y="103" width="13" height="10" rx="2" fill="#16A34A" stroke="#14532D" stroke-width="1.2"/>
+                <text x="38" y="112" fill="#1E293B" font-size="11.5" font-weight="600">Device Spot (Green/Yellow/Red)</text>
+
+                <line x1="14" y1="127" x2="31" y2="127" stroke="#2D4A3E" stroke-width="1.8" stroke-dasharray="4 3"/>
+                <text x="38" y="131" fill="#1E293B" font-size="11.5" font-weight="600">Contours &amp; Regency Border</text>
+
+                <rect x="15" y="138" width="15" height="8" rx="2" fill="#0B3B3C"/>
+                <text x="38" y="146" fill="#1E293B" font-size="11.5" font-weight="600">Active Train (GAPEKA 2026)</text>
+              </g>
+
+              <!-- Scale & Compass (Bottom Right) -->
+              <g transform="translate(960, 396)">
+                <text x="0" y="0" fill="#1F3A2E" font-size="11" font-weight="700">0</text>
+                <text x="45" y="0" fill="#1F3A2E" font-size="11" font-weight="700">5</text>
+                <text x="90" y="0" fill="#1F3A2E" font-size="11" font-weight="700">10</text>
+                <text x="135" y="0" fill="#1F3A2E" font-size="11" font-weight="700">15 km</text>
+                <line x1="2" y1="10" x2="142" y2="10" stroke="#1F3A2E" stroke-width="2.5"/>
+                <line x1="2" y1="5" x2="2" y2="13" stroke="#1F3A2E" stroke-width="2"/>
+                <line x1="48" y1="5" x2="48" y2="13" stroke="#1F3A2E" stroke-width="2"/>
+                <line x1="95" y1="5" x2="95" y2="13" stroke="#1F3A2E" stroke-width="2"/>
+                <line x1="142" y1="5" x2="142" y2="13" stroke="#1F3A2E" stroke-width="2"/>
+              </g>
+
+              <g transform="translate(1152, 392)">
+                <text x="0" y="-12" text-anchor="middle" fill="#1F3A2E" font-size="13" font-weight="800">N</text>
+                <polygon points="0,-6 -8,18 0,12 8,18" fill="#1F3A2E"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- CLICKED DEVICE DETAILS -->
+      <div id="mapDeviceDetail" class="map-device-detail">
+        <div class="map-device-info">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <strong id="mapSelId" style="font-size:1rem;color:var(--accent-strong);">CH-01</strong>
+            <span id="mapSelStatus" class="status-pill status-normal">NORMAL</span>
+          </div>
+          <span id="mapSelLoc" class="muted" style="font-weight:700;color:var(--text);">KM 185+000 - KM 190+000 (Cicalengka – Nagreg)</span>
+        </div>
+
+        <div class="map-device-stats">
+          <span>Slope Tilt: <strong id="mapSelDelta">0.14°</strong></span>
+          <span>Pitch/Roll: <strong id="mapSelAngles">0.12° / -0.08°</strong></span>
+          <span>Battery: <strong id="mapSelBattery">70%</strong></span>
+          <span>Updated: <strong id="mapSelTime">-</strong></span>
+        </div>
+
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a id="mapDetailLink" href="channel-detail.html?ch=CH-01" class="btn btn-primary">Channel Detail</a>
+          <a href="simulator.html" class="btn">Open Simulator</a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="shared.js"></script>
+  <script src="overview.js"></script>
+</body>
+</html>

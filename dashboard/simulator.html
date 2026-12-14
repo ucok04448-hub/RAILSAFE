@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RAILSAFE | Sensor Simulator</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 19h18M5 19l5-11 4 6 3-4 2 9" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">RAILSAFE</div>
+          <p class="brand-subtitle">Sensor Simulator • Normal, Warning &amp; Danger Testing</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <div id="connBadge" class="conn-badge offline">
+          <span class="dot"></span>
+          <span id="connText">Local Mode</span>
+        </div>
+        <div class="clock-box" id="liveClock">--:-- WIB</div>
+        <button id="btnExportCsv" class="btn btn-primary" type="button">Export Report</button>
+        <button id="btnSound" class="btn" type="button">Alarm: <span id="soundState">ON</span></button>
+      </div>
+    </header>
+
+    <nav class="nav-bar" aria-label="Main navigation">
+      <a href="index.html" class="nav-link">Overview</a>
+      <a href="channel-detail.html" class="nav-link">Channel Detail</a>
+      <a href="transmission.html" class="nav-link">Transmission Activity</a>
+      <a href="simulator.html" class="nav-link active">Sensor Simulator</a>
+      <a href="riwayat.html" class="nav-link">Alert History <span id="historyCountPill" class="count-pill">0</span></a>
+    </nav>
+
+    <section id="alertBanner" class="alert-banner status-normal">
+      <div class="alert-banner-left">
+        <div class="status-orb"></div>
+        <div>
+          <div class="alert-kicker">SYSTEM STATUS</div>
+          <div class="alert-headline">
+            <span id="globalStatusBadge" class="status-pill status-normal">NORMAL</span>
+            <span id="globalStatusDesc">Cicalengka – Cirahayu corridor (DAOP 2) is safe &amp; stable.</span>
+          </div>
+        </div>
+      </div>
+      <div class="alert-banner-right">
+        <span id="txPulseBadge" class="tx-live-indicator">
+          <span class="dot"></span>
+          <span id="txPulseText">STANDBY</span>
+        </span>
+        <button id="btnAck" class="btn btn-ack hidden" type="button">✓ Acknowledge Alert</button>
+      </div>
+    </section>
+
+    <section class="grid-2">
+      <!-- TARGET CHANNEL & SIMULATOR -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2>Slope Tilt Simulation</h2>
+            <p class="muted">Select a target channel and run Normal, Warning, or Danger scenarios</p>
+          </div>
+          <span id="simStatusPill" class="status-pill status-normal">NORMAL</span>
+        </div>
+
+        <div style="margin-bottom: 14px;">
+          <label for="simChannelSelect" class="metric-label" style="display:block;margin-bottom:6px;">Landslide-Prone Channel</label>
+          <select id="simChannelSelect" class="select-input"></select>
+        </div>
+
+        <div class="preset-btns" style="margin-bottom: 14px;">
+          <button type="button" class="btn btn-preset normal" data-pitch="0.2" data-roll="-0.1" data-vib="18">
+            Train Passing (Normal)
+          </button>
+          <button type="button" class="btn btn-preset subtle" data-pitch="0.4" data-roll="0.2" data-vib="16">
+            Minor Change
+          </button>
+          <button type="button" class="btn btn-preset waspada" data-pitch="2.8" data-roll="1.1" data-vib="12">
+            Warning
+          </button>
+          <button type="button" class="btn btn-preset bahaya" data-pitch="6.8" data-roll="-3.2" data-vib="8">
+            Danger
+          </button>
+        </div>
+
+        <div class="slope-sliders">
+          <div class="slider-item">
+            <div class="slider-top">
+              <label for="simPitchSlider">Slope Tilt (Pitch)</label>
+              <strong id="simPitchVal">0.00°</strong>
+            </div>
+            <input type="range" id="simPitchSlider" min="-10" max="10" step="0.1" value="0" />
+          </div>
+          <div class="slider-item">
+            <div class="slider-top">
+              <label for="simRollSlider">Slope Tilt (Roll)</label>
+              <strong id="simRollVal">0.00°</strong>
+            </div>
+            <input type="range" id="simRollSlider" min="-10" max="10" step="0.1" value="0" />
+          </div>
+        </div>
+      </div>
+
+      <!-- SENSOR CHECK PERIOD & CHANNEL STATUS -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2>Sensor Check Period</h2>
+            <p class="muted" id="periodDesc">Sensor checks slope tilt every 10 seconds.</p>
+          </div>
+        </div>
+
+        <div class="period-options" style="margin-bottom: 16px;" role="radiogroup" aria-label="Sensor check period options">
+          <label class="period-option">
+            <input type="radio" name="sensorPeriod" value="2000" />
+            <span>Every 2 seconds</span>
+          </label>
+          <label class="period-option">
+            <input type="radio" name="sensorPeriod" value="10000" />
+            <span>Every 10 seconds</span>
+          </label>
+          <label class="period-option">
+            <input type="radio" name="sensorPeriod" value="60000" />
+            <span>Every 60 seconds</span>
+          </label>
+          <label class="period-option">
+            <input type="radio" name="sensorPeriod" value="event" />
+            <span>Only when slope tilt occurs</span>
+          </label>
+        </div>
+
+        <div class="detail-metrics-grid">
+          <div class="metric-tile">
+            <span class="metric-label">Angular Deviation (Δ)</span>
+            <strong class="metric-value" id="simDelta">0.00°</strong>
+          </div>
+          <div class="metric-tile">
+            <span class="metric-label">Device Battery</span>
+            <strong class="metric-value" id="simBattery">0%</strong>
+          </div>
+          <div class="metric-tile">
+            <span class="metric-label">Last Report</span>
+            <strong class="metric-value" id="simLastTx">-</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="shared.js"></script>
+  <script src="simulator.js"></script>
+</body>
+</html>

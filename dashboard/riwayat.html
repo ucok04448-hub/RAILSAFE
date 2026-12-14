@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RAILSAFE | Alert History</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 19h18M5 19l5-11 4 6 3-4 2 9" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">RAILSAFE</div>
+          <p class="brand-subtitle">Alert History • Cicalengka – Cirahayu Corridor (DAOP 2)</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <div id="connBadge" class="conn-badge offline">
+          <span class="dot"></span>
+          <span id="connText">Local Mode</span>
+        </div>
+        <div class="clock-box" id="liveClock">--:-- WIB</div>
+        <button id="btnExportCsv" class="btn btn-primary" type="button">Export Report</button>
+        <button id="btnSound" class="btn" type="button">Alarm: <span id="soundState">ON</span></button>
+      </div>
+    </header>
+
+    <nav class="nav-bar" aria-label="Main navigation">
+      <a href="index.html" class="nav-link">Overview</a>
+      <a href="channel-detail.html" class="nav-link">Channel Detail</a>
+      <a href="transmission.html" class="nav-link">Transmission Activity</a>
+      <a href="simulator.html" class="nav-link">Sensor Simulator</a>
+      <a href="riwayat.html" class="nav-link active">Alert History <span id="historyCountPill" class="count-pill">0</span></a>
+    </nav>
+
+    <section class="card">
+      <div class="card-header">
+        <div>
+          <h2>Alert History &amp; Slope Tilt Reports</h2>
+          <p class="muted">Slope tilt reports transmitted from all 5 landslide-prone channels</p>
+        </div>
+        <div class="filter-group">
+          <button type="button" class="btn active-filter" data-filter="ALL">All</button>
+          <button type="button" class="btn" data-filter="ALERT">Warning &amp; Danger</button>
+          <button type="button" class="btn" data-filter="BAHAYA">Danger</button>
+          <button id="btnClearLogs" class="btn" type="button">Clear Logs</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Time</th>
+              <th>Channel</th>
+              <th>Landslide-Prone Zone</th>
+              <th>Slope Tilt (Δ°)</th>
+              <th>Pitch / Roll</th>
+              <th>Device Battery</th>
+              <th>Alert</th>
+              <th>Tx Reason</th>
+            </tr>
+          </thead>
+          <tbody id="logTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script src="shared.js"></script>
+  <script src="riwayat.js"></script>
+</body>
+</html>

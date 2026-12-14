@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RAILSAFE | Channel Detail &amp; Angular Deviation</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 19h18M5 19l5-11 4 6 3-4 2 9" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">RAILSAFE</div>
+          <p class="brand-subtitle">Channel Detail • Slope Angular Deviation Illustration</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <div id="connBadge" class="conn-badge offline">
+          <span class="dot"></span>
+          <span id="connText">Local Mode</span>
+        </div>
+        <div class="clock-box" id="liveClock">--:-- WIB</div>
+        <button id="btnExportCsv" class="btn btn-primary" type="button">Export Report</button>
+        <button id="btnSound" class="btn" type="button">Alarm: <span id="soundState">ON</span></button>
+      </div>
+    </header>
+
+    <nav class="nav-bar" aria-label="Main navigation">
+      <a href="index.html" class="nav-link">Overview</a>
+      <a href="channel-detail.html" class="nav-link active">Channel Detail</a>
+      <a href="transmission.html" class="nav-link">Transmission Activity</a>
+      <a href="simulator.html" class="nav-link">Sensor Simulator</a>
+      <a href="riwayat.html" class="nav-link">Alert History <span id="historyCountPill" class="count-pill">0</span></a>
+    </nav>
+
+    <section id="alertBanner" class="alert-banner status-normal">
+      <div class="alert-banner-left">
+        <div class="status-orb"></div>
+        <div>
+          <div class="alert-kicker">SYSTEM STATUS</div>
+          <div class="alert-headline">
+            <span id="globalStatusBadge" class="status-pill status-normal">NORMAL</span>
+            <span id="globalStatusDesc">Cicalengka – Cirahayu corridor (DAOP 2) is safe &amp; stable.</span>
+          </div>
+        </div>
+      </div>
+      <div class="alert-banner-right">
+        <button id="btnAck" class="btn btn-ack hidden" type="button">✓ Acknowledge Alert</button>
+      </div>
+    </section>
+
+    <section class="grid-2">
+      <!-- ANGULAR DEVIATION ILLUSTRATION -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2>Angular Deviation Illustration</h2>
+            <p class="muted" id="detailSubtitle">CH-01 • KM 185+000 - KM 190+000</p>
+          </div>
+          <span id="channelStatusPill" class="status-pill status-normal">NORMAL</span>
+        </div>
+
+        <div class="deviation-wrap">
+          <svg viewBox="0 0 380 245" class="deviation-svg" aria-label="Slope Angular Deviation Illustration">
+            <path d="M 55 185 A 135 135 0 0 1 325 185" fill="none" stroke="#F5C7BE" stroke-width="14" stroke-linecap="round"/>
+            <path d="M 55 185 A 135 135 0 0 1 122 68" fill="none" stroke="#B91C1C" stroke-width="7" stroke-opacity="0.7"/>
+            <path d="M 122 68 A 135 135 0 0 1 162 52" fill="none" stroke="#B45309" stroke-width="7" stroke-opacity="0.75"/>
+            <path d="M 162 52 A 135 135 0 0 1 218 52" fill="none" stroke="#15803D" stroke-width="7" stroke-opacity="0.8"/>
+            <path d="M 218 52 A 135 135 0 0 1 258 68" fill="none" stroke="#B45309" stroke-width="7" stroke-opacity="0.75"/>
+            <path d="M 258 68 A 135 135 0 0 1 325 185" fill="none" stroke="#B91C1C" stroke-width="7" stroke-opacity="0.7"/>
+
+            <line x1="35" y1="185" x2="345" y2="185" stroke="#B85C4F" stroke-dasharray="5 5" stroke-width="1.5"/>
+            <line x1="190" y1="45" x2="190" y2="185" stroke="#E8B3A8" stroke-dasharray="3 4" stroke-width="1.2"/>
+
+            <g id="slopeAssembly" transform="rotate(0 190 185)">
+              <polygon points="75,185 305,185 288,166 92,166" fill="#E8B3A8" stroke="#9A3F33" stroke-width="1.5"/>
+              <rect x="164" y="142" width="52" height="24" rx="5" fill="#B85C4F" stroke="#FFF9F6" stroke-width="1.5"/>
+              <text x="190" y="158" text-anchor="middle" font-size="9" fill="#FFF9F6" font-weight="bold">SENSOR</text>
+              <line x1="190" y1="142" x2="190" y2="75" stroke="#9A3F33" stroke-width="2.5" stroke-linecap="round"/>
+              <circle cx="190" cy="75" r="4.5" fill="#9A3F33"/>
+              <g id="hazardMarker" opacity="0">
+                <polygon points="190,82 170,118 210,118" fill="#B91C1C" stroke="#FFF9F6" stroke-width="1.5"/>
+                <text x="190" y="112" text-anchor="middle" font-size="15" fill="#FFF" font-weight="bold">!</text>
+              </g>
+            </g>
+
+            <text id="svgAngleText" x="190" y="224" text-anchor="middle" fill="#2E1F1C" font-size="18" font-weight="800">Angular Deviation Δ 0.00°</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- CHANNEL PARAMETERS & SELECTOR -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2>Landslide Channel Details</h2>
+            <p class="muted">Select a channel to inspect slope tilt angle &amp; device battery</p>
+          </div>
+          <a href="simulator.html" class="btn btn-primary">Test in Simulator</a>
+        </div>
+
+        <div style="margin-bottom: 14px;">
+          <label for="channelSelect" class="metric-label" style="display:block;margin-bottom:6px;">Select Sensor Channel</label>
+          <select id="channelSelect" class="select-input"></select>
+        </div>
+
+        <div class="detail-metrics-grid">
+          <div class="metric-tile">
+            <span class="metric-label">Angular Deviation (Δ)</span>
+            <strong class="metric-value" id="detailDelta">0.00°</strong>
+            <span class="metric-sub" id="detailSegment">-</span>
+          </div>
+          <div class="metric-tile">
+            <span class="metric-label">Device Battery</span>
+            <strong class="metric-value" id="detailBattery">0%</strong>
+            <div class="cap-bar-wrap">
+              <div class="cap-bar-fill" id="capBarFill" style="width: 0%"></div>
+            </div>
+            <span class="metric-sub" id="detailVcap">0.00 V</span>
+          </div>
+          <div class="metric-tile">
+            <span class="metric-label">Last Report</span>
+            <strong class="metric-value" id="detailLastTx">-</strong>
+            <span class="metric-sub" id="detailTxCount">Total reports: 0</span>
+          </div>
+        </div>
+
+        <div class="slope-sliders">
+          <div class="metric-tile" style="border:none;padding:4px 0;">
+            <span class="metric-label">Slope Pitch</span>
+            <strong class="metric-value" id="detailPitch">0.00°</strong>
+          </div>
+          <div class="metric-tile" style="border:none;padding:4px 0;">
+            <span class="metric-label">Slope Roll</span>
+            <strong class="metric-value" id="detailRoll">0.00°</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="shared.js"></script>
+  <script src="channel-detail.js"></script>
+</body>
+</html>
